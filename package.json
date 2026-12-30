@@ -1,0 +1,25 @@
+{
+  "name": "hono-api-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "load:smoke": "TYPE=smoke k6 run load-test/load.ts",
+    "load": "k6 run load-test/load.ts",
+    "load:stress": "TYPE=stress k6 run load-test/load.ts",
+    "load:spike": "TYPE=spike k6 run load-test/load.ts",
+    "load:report": "K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=load-test/report.html k6 run load-test/load.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.2.0",
+    "hono": "^5.0.6"
+  },
+  "devDependencies": {
+    "@types/k6": "^2.4.1",
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
